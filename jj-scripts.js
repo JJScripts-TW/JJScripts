@@ -1,8 +1,10 @@
 (function () {
 
+    const VERSION = "4.0";
     const LOGO = "https://i.imgur.com/QQQqSll.png";
 
     const old = document.getElementById("jjm");
+
     if (old) {
         old.remove();
         return;
@@ -14,6 +16,7 @@
     const line = "#3a3020";
 
     const panel = document.createElement("div");
+
     panel.id = "jjm";
 
     panel.style.cssText = `
@@ -21,8 +24,8 @@
         z-index:999999;
         top:65px;
         right:8px;
-        width:340px;
-        max-width:92%;
+        width:350px;
+        max-width:94%;
         max-height:84vh;
         overflow:auto;
         background:${bg};
@@ -43,6 +46,7 @@
             border-bottom:1px solid #6c5225;
             touch-action:none;
         ">
+
             <img src="${LOGO}" style="
                 width:48px;
                 height:48px;
@@ -52,6 +56,7 @@
             ">
 
             <div style="text-align:left;flex:1">
+
                 <div style="
                     font-size:19px;
                     font-weight:800;
@@ -66,8 +71,9 @@
                     color:#999;
                     letter-spacing:1.3px;
                 ">
-                    COMMAND CENTER • v3.1
+                    COMMAND CENTER • v${VERSION}
                 </div>
+
             </div>
 
             <span id="jjx" style="
@@ -75,7 +81,10 @@
                 color:#aaa;
                 padding:8px;
                 cursor:pointer;
-            ">✕</span>
+            ">
+                ✕
+            </span>
+
         </div>
 
         <div id="jjc" style="padding:12px"></div>
@@ -90,9 +99,9 @@
     };
 
 
-    // ========================================
+    // =====================================================
     // FUNÇÕES PRINCIPAIS
-    // ========================================
+    // =====================================================
 
     function button(name, fn, half = false) {
 
@@ -103,7 +112,7 @@
         b.style.cssText = `
             box-sizing:border-box;
             width:${half ? "calc(50% - 4px)" : "100%"};
-            min-height:48px;
+            min-height:49px;
             padding:9px;
             margin:2px;
             background:${card};
@@ -131,17 +140,20 @@
                 alert(
                     "JJ Scripts\n\n" +
                     "Não foi possível carregar esta ferramenta.\n\n" +
-                    "O script externo pode estar offline ou incompatível."
+                    "O script pode estar offline, desatualizado ou exigir outra tela."
                 );
 
             });
     }
 
 
-    function title(icon, name) {
+    function title(icon, name, subtitle) {
 
         content.innerHTML = `
-            <div style="text-align:left;margin:2px 3px 10px">
+            <div style="
+                text-align:left;
+                margin:2px 3px 10px;
+            ">
 
                 <div style="
                     font-size:16px;
@@ -154,13 +166,32 @@
                 <div style="
                     font-size:9px;
                     color:#777;
-                    margin-top:2px;
+                    margin-top:3px;
                 ">
-                    JJ SCRIPTS • COMMAND CENTER
+                    ${subtitle || "JJ SCRIPTS • COMMAND CENTER"}
                 </div>
 
             </div>
         `;
+    }
+
+
+    function separator(text) {
+
+        const d = document.createElement("div");
+
+        d.innerHTML = text;
+
+        d.style.cssText = `
+            color:#9b814c;
+            font-size:9px;
+            font-weight:bold;
+            letter-spacing:1px;
+            margin:11px 5px 5px;
+            text-align:left;
+        `;
+
+        content.appendChild(d);
     }
 
 
@@ -173,7 +204,7 @@
         b.style.cssText = `
             width:100%;
             padding:10px;
-            margin-top:9px;
+            margin-top:10px;
             background:#151619;
             border:1px solid #3b3b3b;
             border-radius:10px;
@@ -187,9 +218,9 @@
     }
 
 
-    // ========================================
+    // =====================================================
     // COLETOR JJ
-    // ========================================
+    // =====================================================
 
     function jjCollectCoords() {
 
@@ -198,7 +229,8 @@
         const found =
             text.match(/\b\d{3}\|\d{3}\b/g) || [];
 
-        const coords = [...new Set(found)];
+        const coords =
+            [...new Set(found)];
 
         if (!coords.length) {
 
@@ -210,14 +242,15 @@
             return;
         }
 
-        const oldCollector =
+        const oldWindow =
             document.getElementById("jj-coords-window");
 
-        if (oldCollector) {
-            oldCollector.remove();
+        if (oldWindow) {
+            oldWindow.remove();
         }
 
-        const win = document.createElement("div");
+        const win =
+            document.createElement("div");
 
         win.id = "jj-coords-window";
 
@@ -310,6 +343,7 @@
         textarea.focus();
         textarea.select();
 
+
         document.getElementById(
             "jj-close-coords"
         ).onclick = function () {
@@ -317,6 +351,7 @@
             win.remove();
 
         };
+
 
         document.getElementById(
             "jj-copy-coords"
@@ -352,14 +387,17 @@
     }
 
 
-    // ========================================
+    // =====================================================
     // MENU PRINCIPAL
-    // ========================================
+    // =====================================================
 
     function home() {
 
         content.innerHTML = `
-            <div style="text-align:left;margin:0 3px 10px">
+            <div style="
+                text-align:left;
+                margin:0 3px 10px;
+            ">
 
                 <b style="
                     color:${gold};
@@ -393,8 +431,23 @@
 
         content = grid;
 
-        button("⚔️<br>ATAQUE", attack, true);
-        button("🛡️<br>DEFESA", defense, true);
+        button(
+            "🎯<br>CENTRAL OP",
+            opCenter,
+            true
+        );
+
+        button(
+            "⚔️<br>ATAQUE",
+            attack,
+            true
+        );
+
+        button(
+            "🛡️<br>DEFESA",
+            defense,
+            true
+        );
 
         button(
             "👑<br>LIDERANÇA",
@@ -436,13 +489,21 @@
     }
 
 
-    // ========================================
-    // ATAQUE
-    // ========================================
+    // =====================================================
+    // 🎯 CENTRAL OP
+    // =====================================================
 
-    function attack() {
+    function opCenter() {
 
-        title("⚔️", "ATAQUE");
+        title(
+            "🎯",
+            "CENTRAL OP",
+            "PLANEJAMENTO • FRONT • COMANDOS • INTEL"
+        );
+
+
+        separator("📋 PLANEJAMENTO");
+
 
         button(
             "🎯 Planejador Individual",
@@ -450,6 +511,219 @@
 
                 run(
                     "https://twscripts.dev/scripts/singleVillagePlanner.js"
+                );
+
+            }
+        );
+
+
+        button(
+            "⚔️ Planejador em Massa",
+            function () {
+
+                run(
+                    "https://twscripts.dev/scripts/massCommandTimer.js"
+                );
+
+            }
+        );
+
+
+        button(
+            "⚔️ Planejador em Massa 2",
+            function () {
+
+                run(
+                    "https://twscripts.dev/scripts/massAttackPlanner.js"
+                );
+
+            }
+        );
+
+
+        button(
+            "📋 Planejador",
+            function () {
+
+                run(
+                    "https://twdevtools.github.io/approved/scripts/planner.js"
+                );
+
+            }
+        );
+
+
+        separator("🗺️ ALVOS / FRONT");
+
+
+        button(
+            "📍 Coletor JJ de Coordenadas",
+            function () {
+
+                jjCollectCoords();
+
+            }
+        );
+
+
+        button(
+            "🏰 Aldeias da Front",
+            function () {
+
+                run(
+                    "https://twscripts.dev/scripts/findFrontlineVillages.js"
+                );
+
+            }
+        );
+
+
+        button(
+            "🧱 Frontline Stacks",
+            function () {
+
+                run(
+                    "https://twscripts.dev/scripts/frontlineStacks.js"
+                );
+
+            }
+        );
+
+
+        separator("⚔️ COMANDOS");
+
+
+        button(
+            "📤 Ataques Enviados do Player",
+            function () {
+
+                run(
+                    "https://twscripts.dev/scripts/getIncsForPlayer.js"
+                );
+
+            }
+        );
+
+
+        button(
+            "👀 Visão Geral de Ataques",
+            function () {
+
+                window.NOBLE_GAP = 100;
+
+                window.FORMAT =
+                    "%unit% | %player% | %sent%";
+
+                run(
+                    "https://twscripts.dev/scripts/incomingsOverview.js"
+                );
+
+            }
+        );
+
+
+        separator("👑 LIDERANÇA / TRIBO");
+
+
+        button(
+            "📈 Evolução dos Membros",
+            function () {
+
+                run(
+                    "https://shinko-to-kuma.com/scripts/tribeStats.js"
+                );
+
+            }
+        );
+
+
+        button(
+            "👥 Tropas da Tribo",
+            function () {
+
+                run(
+                    "https://shinko-to-kuma.com/scripts/tribeMembersTroopCalculator.js"
+                );
+
+            }
+        );
+
+
+        button(
+            "🔎 Análise de Tribos",
+            function () {
+
+                run(
+                    "https://twscripts.dev/scripts/tribeStatsTool.js"
+                );
+
+            }
+        );
+
+
+        separator("🛡️ DEFESA / INCOMINGS");
+
+
+        button(
+            "🛡️ Filtrar Apoios",
+            function () {
+
+                panel.remove();
+
+                $.getScript(
+                    "https://shinko-to-kuma.com/scripts/filter_support.js"
+                );
+
+            }
+        );
+
+
+        button(
+            "❤️ Simulador de Defesa",
+            function () {
+
+                run(
+                    "https://twscripts.dev/scripts/defenseHealthCheck.js"
+                );
+
+            }
+        );
+
+
+        back();
+    }
+
+
+    // =====================================================
+    // ATAQUE
+    // =====================================================
+
+    function attack() {
+
+        title(
+            "⚔️",
+            "ATAQUE"
+        );
+
+
+        button(
+            "🎯 Planejador Individual",
+            function () {
+
+                run(
+                    "https://twscripts.dev/scripts/singleVillagePlanner.js"
+                );
+
+            }
+        );
+
+
+        button(
+            "⚔️ Planejador em Massa",
+            function () {
+
+                run(
+                    "https://twscripts.dev/scripts/massCommandTimer.js"
                 );
 
             }
@@ -491,20 +765,23 @@
             }
         );
 
+
         back();
     }
 
 
-    // ========================================
+    // =====================================================
     // DEFESA
-    // ========================================
+    // =====================================================
 
     function defense() {
 
-        title("🛡️", "DEFESA");
+        title(
+            "🛡️",
+            "DEFESA"
+        );
 
 
-        // Mantido exatamente como o original
         button(
             "🛡️ Filtrar Apoios",
             function () {
@@ -554,17 +831,21 @@
             }
         );
 
+
         back();
     }
 
 
-    // ========================================
+    // =====================================================
     // LIDERANÇA
-    // ========================================
+    // =====================================================
 
     function leadership() {
 
-        title("👑", "LIDERANÇA");
+        title(
+            "👑",
+            "LIDERANÇA"
+        );
 
 
         button(
@@ -614,17 +895,21 @@
             }
         );
 
+
         back();
     }
 
 
-    // ========================================
+    // =====================================================
     // ALDEIAS
-    // ========================================
+    // =====================================================
 
     function villages() {
 
-        title("🏘️", "ALDEIAS");
+        title(
+            "🏘️",
+            "ALDEIAS"
+        );
 
 
         button(
@@ -684,17 +969,21 @@
             }
         );
 
+
         back();
     }
 
 
-    // ========================================
+    // =====================================================
     // RECURSOS
-    // ========================================
+    // =====================================================
 
     function resources() {
 
-        title("📦", "RECURSOS");
+        title(
+            "📦",
+            "RECURSOS"
+        );
 
 
         button(
@@ -726,10 +1015,10 @@
             function () {
 
                 window.settings = {
-                    highFarm: 23000,
-                    lowPoints: 2000,
-                    builtOutPercentage: 0.25,
-                    needsMorePercentage: 0.85
+                    highFarm:23000,
+                    lowPoints:2000,
+                    builtOutPercentage:0.25,
+                    needsMorePercentage:0.85
                 };
 
                 run(
@@ -775,17 +1064,21 @@
             }
         );
 
+
         back();
     }
 
 
-    // ========================================
+    // =====================================================
     // TROPAS
-    // ========================================
+    // =====================================================
 
     function troops() {
 
-        title("👥", "TROPAS");
+        title(
+            "👥",
+            "TROPAS"
+        );
 
 
         button(
@@ -835,17 +1128,21 @@
             }
         );
 
+
         back();
     }
 
 
-    // ========================================
+    // =====================================================
     // INTEL
-    // ========================================
+    // =====================================================
 
     function intel() {
 
-        title("🔎", "INTEL");
+        title(
+            "🔎",
+            "INTEL"
+        );
 
 
         button(
@@ -898,17 +1195,21 @@
             }
         );
 
+
         back();
     }
 
 
-    // ========================================
+    // =====================================================
     // UTILITÁRIOS
-    // ========================================
+    // =====================================================
 
     function utilities() {
 
-        title("🧰", "UTILITÁRIOS");
+        title(
+            "🧰",
+            "UTILITÁRIOS"
+        );
 
 
         button(
@@ -920,13 +1221,14 @@
             }
         );
 
+
         back();
     }
 
 
-    // ========================================
+    // =====================================================
     // ARRASTAR MENU
-    // ========================================
+    // =====================================================
 
     home();
 
@@ -1025,23 +1327,21 @@
 
 
     function end() {
-
         moving = false;
-
     }
 
 
     header.addEventListener(
         "touchstart",
         start,
-        { passive: true }
+        { passive:true }
     );
 
 
     header.addEventListener(
         "touchmove",
         move,
-        { passive: false }
+        { passive:false }
     );
 
 
