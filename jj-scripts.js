@@ -1,6 +1,6 @@
 (function () {
 
-    const VERSION = "4.2";
+    const VERSION = "4.3";
 
     const CREST =
         "https://raw.githubusercontent.com/JJScripts-TW/JJScripts/main/IMG_8579.jpeg";
@@ -34,385 +34,253 @@
     panel.id = "jjm";
 
     panel.style.cssText = `
-        position:fixed;
-        z-index:999999;
+    position:fixed;
+    z-index:999999;
+    top:55px;
+    right:10px;
 
-        top:65px;
-        right:8px;
+    width:410px;
+    max-width:94vw;
+    max-height:88vh;
+    overflow:auto;
 
-        width:350px;
-        max-width:94%;
+    box-sizing:border-box;
 
-        max-height:84vh;
-        overflow:auto;
+    background:
+        radial-gradient(circle at 85% 25%,rgba(216,170,69,.10),transparent 35%),
+        linear-gradient(145deg,#17191d 0%,#08090c 52%,#121419 100%);
+
+    border:1px solid #8a6728;
+    border-radius:20px;
+
+    color:#eee;
+
+    font-family:-apple-system,BlinkMacSystemFont,Verdana,Arial;
+
+    box-shadow:
+        0 18px 55px rgba(0,0,0,.78),
+        0 0 20px rgba(216,170,69,.08);
+`;
+
+    panel.innerHTML = `
+
+    <div style="
+        position:absolute;
+        inset:0;
+        overflow:hidden;
+        pointer-events:none;
+        border-radius:20px;
+        z-index:0;
+    ">
+
+        <img
+            id="jj-watermark"
+            src="${CREST}"
+            style="
+                position:absolute;
+                width:280px;
+                height:280px;
+                right:-100px;
+                top:220px;
+                object-fit:cover;
+                border-radius:50%;
+                opacity:.08;
+                filter:brightness(.65);
+            "
+        >
+
+        <div style="
+            position:absolute;
+            width:500px;
+            height:52px;
+            right:-180px;
+            bottom:55px;
+            transform:rotate(-43deg);
+            background:linear-gradient(
+                180deg,
+                #191919,
+                #030303,
+                #141414
+            );
+            border-bottom:1px solid rgba(216,170,69,.28);
+            opacity:.65;
+        "></div>
+
+    </div>
+
+
+    <div id="jjh" style="
+        position:relative;
+        z-index:3;
+
+        display:flex;
+        align-items:center;
+
+        min-height:105px;
+
+        padding:12px 15px;
 
         box-sizing:border-box;
 
         background:
             radial-gradient(
-                circle at 85% 15%,
-                rgba(216,170,69,.12),
-                transparent 27%
-            ),
-            radial-gradient(
-                circle at 15% 85%,
-                rgba(216,170,69,.07),
-                transparent 31%
-            ),
-            repeating-linear-gradient(
-                135deg,
-                rgba(255,255,255,.016) 0px,
-                rgba(255,255,255,.016) 1px,
-                transparent 1px,
-                transparent 7px
+                circle at 15% 35%,
+                rgba(216,170,69,.14),
+                transparent 32%
             ),
             linear-gradient(
-                145deg,
-                #16181c 0%,
-                #08090b 46%,
-                #111318 100%
+                135deg,
+                #191b1f,
+                #090a0c 70%
             );
 
-        border:1px solid ${goldDark};
-        border-radius:18px;
+        border-radius:19px 19px 0 0;
 
-        color:#eee;
+        border-bottom:
+            1px solid rgba(216,170,69,.5);
 
-        font-family:
-            -apple-system,
-            BlinkMacSystemFont,
-            Verdana,
-            Arial,
-            sans-serif;
+        touch-action:none;
+    ">
 
-        box-shadow:
-            0 16px 55px rgba(0,0,0,.78),
-            0 0 0 1px rgba(216,170,69,.08),
-            inset 0 0 45px rgba(255,255,255,.015);
-
-        -webkit-overflow-scrolling:touch;
-    `;
-
-
-    panel.innerHTML = `
 
         <div style="
-            position:absolute;
-            inset:0;
-            overflow:hidden;
-            pointer-events:none;
-            border-radius:18px;
-            z-index:0;
-        ">
+            width:78px;
+            height:78px;
 
-            <div style="
-                position:absolute;
-
-                width:260px;
-                height:260px;
-
-                right:-110px;
-                top:125px;
-
-                border-radius:50%;
-
-                border:1px solid rgba(216,170,69,.09);
-
-                box-shadow:
-                    0 0 70px rgba(216,170,69,.04);
-            "></div>
-
-
-            <img
-                id="jj-watermark"
-                src="${CREST}"
-                style="
-                    position:absolute;
-
-                    width:245px;
-                    height:245px;
-
-                    right:-72px;
-                    top:145px;
-
-                    object-fit:contain;
-
-                    opacity:.095;
-
-                    filter:
-                        saturate(.75)
-                        brightness(.8);
-
-                    transform:rotate(-7deg);
-                "
-            >
-
-
-            <div style="
-                position:absolute;
-
-                width:420px;
-                height:45px;
-
-                right:-150px;
-                bottom:42px;
-
-                transform:rotate(-42deg);
-
-                background:
-                    repeating-linear-gradient(
-                        0deg,
-                        rgba(255,255,255,.025) 0px,
-                        rgba(255,255,255,.025) 1px,
-                        transparent 1px,
-                        transparent 4px
-                    ),
-                    linear-gradient(
-                        180deg,
-                        #171717,
-                        #050505 50%,
-                        #151515
-                    );
-
-                border-top:
-                    1px solid rgba(255,255,255,.09);
-
-                border-bottom:
-                    1px solid rgba(216,170,69,.22);
-
-                opacity:.55;
-            "></div>
-
-        </div>
-
-
-        <div id="jjh" style="
-            position:relative;
-            z-index:3;
+            flex:none;
 
             display:flex;
             align-items:center;
+            justify-content:center;
 
-            min-height:66px;
+            border-radius:50%;
 
-            padding:10px 11px;
+            background:#050607;
 
-            box-sizing:border-box;
+            border:
+                1px solid rgba(216,170,69,.7);
 
-            background:
-                radial-gradient(
-                    circle at 15% 30%,
-                    rgba(216,170,69,.14),
-                    transparent 31%
-                ),
-                linear-gradient(
-                    135deg,
-                    #201b10,
-                    #101216 60%,
-                    #08090b
-                );
+            box-shadow:
+                0 0 18px rgba(216,170,69,.13);
 
-            border-radius:17px 17px 0 0;
-
-            border-bottom:
-                1px solid rgba(216,170,69,.42);
-
-            touch-action:none;
-
-            cursor:move;
+            overflow:hidden;
         ">
 
-
-            <div style="
-                width:54px;
-                height:54px;
-
-                flex:none;
-
-                display:flex;
-
-                align-items:center;
-                justify-content:center;
-
-                margin-right:10px;
-
-                border-radius:50%;
-
-                border:
-                    1px solid rgba(216,170,69,.55);
-
-                background:#08090b;
-
-                box-shadow:
-                    0 0 15px rgba(216,170,69,.12);
-            ">
-
-                <img
-                    id="jj-logo"
-                    src="${CREST}"
-                    style="
-                        width:50px;
-                        height:50px;
-
-                        object-fit:cover;
-
-                        border-radius:50%;
-                    "
-                >
-
-            </div>
-
-
-            <div style="
-                text-align:left;
-                flex:1;
-                min-width:0;
-            ">
-
-                <div style="
-                    font-size:19px;
-
-                    font-weight:900;
-
-                    color:${goldLight};
-
-                    letter-spacing:.8px;
-
-                    text-shadow:
-                        0 1px 0 #000,
-                        0 0 9px rgba(216,170,69,.12);
-                ">
-                    JJ SCRIPTS
-                </div>
-
-
-                <div style="
-                    font-size:8px;
-
-                    color:#b8b8b8;
-
-                    letter-spacing:1.55px;
-
-                    margin-top:1px;
-                ">
-
-                    COMMAND CENTER
-
-                    <span style="color:${gold}">
-                        • v${VERSION}
-                    </span>
-
-                </div>
-
-            </div>
-
-
-            <span id="jjx" style="
-                display:flex;
-
-                align-items:center;
-                justify-content:center;
-
-                width:33px;
-                height:33px;
-
-                box-sizing:border-box;
-
-                margin-left:5px;
-
-                font-size:19px;
-
-                color:#ddd;
-
-                border:
-                    1px solid rgba(216,170,69,.35);
-
-                border-radius:9px;
-
-                background:
-                    linear-gradient(
-                        180deg,
-                        #1d1e21,
-                        #0d0e11
-                    );
-
-                cursor:pointer;
-            ">
-                ✕
-            </span>
+            <img
+                id="jj-logo"
+                src="${CREST}"
+                style="
+                    width:74px;
+                    height:74px;
+                    object-fit:cover;
+                    border-radius:50%;
+                "
+            >
 
         </div>
-
-
-        <div
-            id="jjc"
-            style="
-                position:relative;
-                z-index:2;
-
-                padding:12px;
-            "
-        ></div>
 
 
         <div style="
-            position:relative;
-            z-index:2;
-
-            padding:0 12px 12px;
-
+            flex:1;
             text-align:center;
+            padding:0 30px 0 8px;
         ">
 
             <div style="
-                display:flex;
-
-                align-items:center;
-                justify-content:center;
-
-                gap:8px;
-
-                color:#9b7a37;
-
-                font-size:8px;
-
-                letter-spacing:1.45px;
+                color:#f1c75d;
+                font-size:26px;
+                font-weight:900;
+                letter-spacing:1px;
+                text-shadow:0 2px 2px #000;
             ">
-
-                <span style="
-                    flex:1;
-                    height:1px;
-                    max-width:35px;
-
-                    background:
-                        linear-gradient(
-                            90deg,
-                            transparent,
-                            ${gold}
-                        );
-                "></span>
+                JJ SCRIPTS
+            </div>
 
 
-                DISCIPLINA • ESTRATÉGIA • UNIÃO
+            <div style="
+                color:#bbb;
+                font-size:9px;
+                font-weight:700;
+                letter-spacing:2.4px;
+                margin-top:4px;
+            ">
+                COMMAND CENTER
+            </div>
 
 
-                <span style="
-                    flex:1;
-                    height:1px;
-                    max-width:35px;
-
-                    background:
-                        linear-gradient(
-                            90deg,
-                            ${gold},
-                            transparent
-                        );
-                "></span>
-
+            <div style="
+                color:#d8aa45;
+                font-size:10px;
+                font-weight:800;
+                margin-top:5px;
+            ">
+                ── v${VERSION} ──
             </div>
 
         </div>
-    `;
+
+
+        <span id="jjx" style="
+            position:absolute;
+
+            right:11px;
+            top:11px;
+
+            display:flex;
+            align-items:center;
+            justify-content:center;
+
+            width:32px;
+            height:32px;
+
+            color:#ddd;
+
+            font-size:18px;
+
+            border:
+                1px solid rgba(216,170,69,.45);
+
+            border-radius:8px;
+
+            background:#111318;
+
+            cursor:pointer;
+        ">
+            ✕
+        </span>
+
+    </div>
+
+
+    <div
+        id="jjc"
+        style="
+            position:relative;
+            z-index:2;
+            padding:13px;
+        "
+    ></div>
+
+
+    <div style="
+        position:relative;
+        z-index:2;
+
+        padding:2px 12px 13px;
+
+        text-align:center;
+
+        color:#9c7939;
+
+        font-size:8px;
+
+        font-weight:700;
+
+        letter-spacing:1.3px;
+    ">
+        ── DISCIPLINA • ESTRATÉGIA • UNIÃO ──
+    </div>
+`;
 
 
     document.body.appendChild(panel);
@@ -459,62 +327,96 @@
     // FUNÇÕES PRINCIPAIS
     // =====================================================
 
-    function button(name, fn, half = false) {
+    function menuButton(icon, name, fn, full = false) {
 
-        const b =
-            document.createElement("button");
+    const b = document.createElement("button");
+
+    b.innerHTML = `
+        <span style="
+            display:block;
+            font-size:25px;
+            line-height:27px;
+            margin-bottom:4px;
+        ">
+            ${icon}
+        </span>
+
+        <span style="
+            font-size:11px;
+            font-weight:800;
+        ">
+            ${name}
+        </span>
+    `;
+
+    b.style.cssText = `
+        box-sizing:border-box;
+
+        grid-column:${full ? "1 / -1" : "auto"};
+
+        width:100%;
+        height:${full ? "60px" : "76px"};
+
+        padding:7px 4px;
+        margin:0;
+
+        background:
+            linear-gradient(
+                145deg,
+                #202329,
+                #0d0f12
+            );
+
+        border:
+            1px solid rgba(216,170,69,.65);
+
+        border-radius:11px;
+
+        color:#eee;
+
+        box-shadow:
+            0 4px 10px rgba(0,0,0,.38),
+            inset 0 1px 0 rgba(255,255,255,.04);
+
+        text-align:center;
+    `;
+
+    b.onclick = fn;
+
+    grid.appendChild(b);
+}
 
 
-        b.innerHTML = name;
+menuButton("🎯", "CENTRAL OP", opCenter);
+menuButton("⚔️", "ATAQUE", attack);
 
+menuButton("🛡️", "DEFESA", defense);
+menuButton("👑", "LÍDER", leadership);
 
-        b.style.cssText = `
-            box-sizing:border-box;
+menuButton("🏘️", "ALDEIAS", villages);
+menuButton("📦", "RECURSOS", resources);
 
-            width:
-                ${half
-                    ? "calc(50% - 4px)"
-                    : "100%"};
+menuButton("👥", "TROPAS", troops);
+menuButton("🔎", "INTEL", intel);
 
-            min-height:49px;
+menuButton("🧰", "UTILITÁRIOS", utilities);
 
-            padding:9px;
-
-            margin:2px;
-
-            background:
-                linear-gradient(
-                    145deg,
-                    rgba(31,34,40,.96),
-                    rgba(15,17,21,.97)
-                );
-
-            border:
-                1px solid rgba(120,91,37,.72);
-
-            border-radius:11px;
-
-            color:#eee;
-
-            font-size:12px;
-
-            font-weight:600;
-
-            box-shadow:
-                0 3px 7px rgba(0,0,0,.34),
-                inset 0 1px 0 rgba(255,255,255,.025);
-
-            text-shadow:
-                0 1px 1px #000;
-
-            cursor:pointer;
-        `;
-
-
-        b.onclick = fn;
-
-        content.appendChild(b);
+menuButton(
+    "⚙️",
+    "CONFIG",
+    function () {
+        alert("JJ Scripts\n\nConfigurações em breve.");
     }
+);
+
+menuButton(
+    "⌛",
+    "CARREGANDO...",
+    function () {
+        alert("JJ Scripts\n\nNovas ferramentas em breve.");
+    },
+    true
+);
 
 
     function run(url) {
