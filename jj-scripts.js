@@ -383,7 +383,14 @@
             cursor:pointer;
         `;
 
-        b.onclick = fn;
+        b.onclick = function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    setTimeout(function() {
+        fn();
+    }, 0);
+};
 
         content.appendChild(b);
     }
