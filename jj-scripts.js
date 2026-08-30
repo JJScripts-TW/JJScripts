@@ -1,6 +1,6 @@
 (function () {
 
-    const VERSION = "4.0";
+    const VERSION = "4.1";
     const LOGO = "https://i.imgur.com/QQQqSll.png";
 
     const old = document.getElementById("jjm");
@@ -388,7 +388,7 @@
 
 
     // =====================================================
-    // MENU PRINCIPAL
+    // MENU PRINCIPAL - 2 COLUNAS
     // =====================================================
 
     function home() {
@@ -396,7 +396,7 @@
         content.innerHTML = `
             <div style="
                 text-align:left;
-                margin:0 3px 10px;
+                margin:0 3px 12px;
             ">
 
                 <b style="
@@ -418,79 +418,119 @@
             </div>
 
             <div id="jjgrid" style="
-                display:flex;
-                flex-wrap:wrap;
-                gap:4px;
+                display:grid;
+                grid-template-columns:repeat(2,minmax(0,1fr));
+                gap:6px;
+                width:100%;
+                box-sizing:border-box;
             "></div>
         `;
 
         const grid =
             document.getElementById("jjgrid");
 
-        const original = content;
 
-        content = grid;
+        function menuButton(name, fn) {
 
-        button(
+            const b =
+                document.createElement("button");
+
+            b.innerHTML = name;
+
+            b.style.cssText = `
+                box-sizing:border-box;
+                width:100%;
+                min-width:0;
+                height:62px;
+                padding:7px 4px;
+                margin:0;
+                background:${card};
+                border:1px solid ${line};
+                border-radius:11px;
+                color:#eee;
+                font-size:11px;
+                font-weight:700;
+                line-height:17px;
+                box-shadow:0 2px 5px rgba(0,0,0,.3);
+                text-align:center;
+            `;
+
+            b.onclick = fn;
+
+            grid.appendChild(b);
+        }
+
+
+        menuButton(
             "🎯<br>CENTRAL OP",
-            opCenter,
-            true
+            opCenter
         );
 
-        button(
+
+        menuButton(
             "⚔️<br>ATAQUE",
-            attack,
-            true
+            attack
         );
 
-        button(
+
+        menuButton(
             "🛡️<br>DEFESA",
-            defense,
-            true
+            defense
         );
 
-        button(
+
+        menuButton(
             "👑<br>LIDERANÇA",
-            leadership,
-            true
+            leadership
         );
 
-        button(
+
+        menuButton(
             "🏘️<br>ALDEIAS",
-            villages,
-            true
+            villages
         );
 
-        button(
+
+        menuButton(
             "📦<br>RECURSOS",
-            resources,
-            true
+            resources
         );
 
-        button(
+
+        menuButton(
             "👥<br>TROPAS",
-            troops,
-            true
+            troops
         );
 
-        button(
+
+        menuButton(
             "🔎<br>INTEL",
-            intel,
-            true
+            intel
         );
 
-        button(
+
+        menuButton(
             "🧰<br>UTILITÁRIOS",
-            utilities,
-            true
+            utilities
         );
 
-        content = original;
+
+        menuButton(
+            "⏳<br>CARREGANDO...",
+            function () {
+
+                alert(
+                    "JJ Scripts\n\n" +
+                    "Novas ferramentas em breve."
+                );
+
+            }
+        );
     }
 
 
     // =====================================================
-    // 🎯 CENTRAL OP
+    // CENTRAL OP
     // =====================================================
 
     function opCenter() {
